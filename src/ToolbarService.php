@@ -42,15 +42,11 @@ class ToolbarService
 
     /**
      * The panel registry.
-     *
-     * @var \DebugKit\Panel\PanelRegistry
      */
     protected PanelRegistry $registry;
 
     /**
      * Default configuration.
-     *
-     * @var array
      */
     protected array $_defaultConfig = [
         'panels' => [
@@ -102,9 +98,7 @@ class ToolbarService
      */
     public function isEnabled(): bool
     {
-        if (!isset($GLOBALS['FORCE_DEBUGKIT_TOOLBAR'])) {
-            $GLOBALS['FORCE_DEBUGKIT_TOOLBAR'] = false;
-        }
+        $GLOBALS['FORCE_DEBUGKIT_TOOLBAR'] ??= false;
         if (
             defined('PHPUNIT_COMPOSER_INSTALL') &&
             !$GLOBALS['FORCE_DEBUGKIT_TOOLBAR']
@@ -159,7 +153,7 @@ class ToolbarService
 
         // So it's not an IP address. It must be a domain name.
         $parts = explode('.', $host);
-        if (count($parts) == 1) {
+        if (count($parts) === 1) {
             return false;
         }
 
@@ -244,8 +238,8 @@ class ToolbarService
     {
         $path = $request->getUri()->getPath();
         $dashboardUrl = '/debug-kit';
-        if (strpos($path, 'debug_kit') !== false || strpos($path, 'debug-kit') !== false) {
-            if (!($path === $dashboardUrl || $path === $dashboardUrl . '/')) {
+        if (str_contains($path, 'debug_kit') || str_contains($path, 'debug-kit')) {
+            if ($path !== $dashboardUrl && $path !== $dashboardUrl . '/') {
                 // internal debug-kit request
                 return false;
             }
@@ -379,7 +373,7 @@ class ToolbarService
     public function injectScripts(Request $row, ResponseInterface $response): ResponseInterface
     {
         $response = $response->withHeader('X-DEBUGKIT-ID', (string)$row->id);
-        if (strpos($response->getHeaderLine('Content-Type'), 'html') === false) {
+        if (!str_contains($response->getHeaderLine('Content-Type'), 'html')) {
             return $response;
         }
         $body = $response->getBody();

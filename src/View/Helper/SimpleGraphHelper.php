@@ -35,8 +35,6 @@ class SimpleGraphHelper extends Helper
      * - width => (int)
      * - valueType => string (value, percentage)
      * - style => array
-     *
-     * @var array
      */
     protected array $_defaultSettings = [
         'max' => 100,

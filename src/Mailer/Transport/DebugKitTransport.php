@@ -17,16 +17,12 @@ class DebugKitTransport extends AbstractTransport
 {
     /**
      * The transport object this class is decorating
-     *
-     * @var \Cake\Mailer\AbstractTransport|null
      */
     protected ?AbstractTransport $originalTransport = null;
 
     /**
      * A reference to the object were emails will be pushed to
      * for logging.
-     *
-     * @var \ArrayObject
      */
     protected ArrayObject $emailLog;
 

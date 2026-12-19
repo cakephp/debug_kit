@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 /**
  * Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
  *
@@ -25,15 +28,11 @@ class RequestsFixture extends TestFixture
      * table property
      *
      * This is necessary to prevent userland inflections from causing issues.
-     *
-     * @var string
      */
     public string $table = 'requests';
 
     /**
      * Records
-     *
-     * @var array
      */
     public array $records = [];
 }

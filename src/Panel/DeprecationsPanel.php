@@ -26,15 +26,11 @@ class DeprecationsPanel extends DebugPanel
 {
     /**
      * The list of depreated errors.
-     *
-     * @var array
      */
     protected static array $deprecatedErrors = [];
 
     /**
      * instance of DebugInclude
-     *
-     * @var \DebugKit\DebugInclude
      */
     protected DebugInclude $_debug;
 
@@ -130,12 +126,12 @@ class DeprecationsPanel extends DebugPanel
             $data = $this->_prepare();
         }
 
-        return (string)array_reduce($data, function ($carry, $item) {
+        return (string)array_reduce($data, function (int $carry, $item): int {
             if (empty($item)) {
                 return $carry;
             }
             // app, cake, or other groups
-            if (Hash::dimensions($item) == 2) {
+            if (Hash::dimensions($item) === 2) {
                 return $carry + count($item);
             }
 

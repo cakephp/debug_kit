@@ -30,8 +30,6 @@ class DebugSql
 {
     /**
      * Template used for HTML output.
-     *
-     * @var string
      */
     private static string $templateHtml = <<<HTML
 <div class="cake-debug-output">
@@ -44,8 +42,6 @@ HTML;
 
     /**
      * Template used for CLI and text output.
-     *
-     * @var string
      */
     private static string $templateText = <<<TEXT
 %s
@@ -190,7 +186,7 @@ TEXT;
      */
     private static function interpolate(string $sql, array $bindings): string
     {
-        $params = array_map(function ($binding) {
+        $params = array_map(function (array $binding) {
             $p = $binding['value'];
 
             if ($p === null) {

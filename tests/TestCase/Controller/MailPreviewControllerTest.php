@@ -32,7 +32,7 @@ class MailPreviewControllerTest extends TestCase
      *
      * @return void
      */
-    public function testEmailPluginPassedToView()
+    public function testEmailPluginPassedToView(): void
     {
         $this->get('/debug-kit/mail-preview/preview/TestMailerPreview/test_email?plugin=DebugkitTestPlugin');
 
@@ -45,7 +45,7 @@ class MailPreviewControllerTest extends TestCase
      *
      * @return void
      */
-    public function testEmailRejectInvalidClassName()
+    public function testEmailRejectInvalidClassName(): void
     {
         $this->get('/debug-kit/mail-preview/preview/Cake\Utility\Inflector/slug');
         $this->assertResponseCode(404);
@@ -58,7 +58,7 @@ class MailPreviewControllerTest extends TestCase
      *
      * @return void
      */
-    public function testEmailPartTextContent()
+    public function testEmailPartTextContent(): void
     {
         $this->get('/debug-kit/mail-preview/preview/TestMailerPreview/test_email?part=text&plugin=DebugkitTestPlugin');
 
@@ -72,7 +72,7 @@ class MailPreviewControllerTest extends TestCase
      *
      * @return void
      */
-    public function testOnChangeJsPluginPassedToview()
+    public function testOnChangeJsPluginPassedToview(): void
     {
         $this->get('/debug-kit/mail-preview/preview/TestMailerPreview/test_email?plugin=DebugkitTestPlugin');
 
@@ -84,7 +84,7 @@ class MailPreviewControllerTest extends TestCase
      *
      * @return void
      */
-    public function testSentInvalidData()
+    public function testSentInvalidData(): void
     {
         $this->get('/debug-kit/mail-preview/sent/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa/0');
         $this->assertResponseCode(404);
@@ -95,7 +95,7 @@ class MailPreviewControllerTest extends TestCase
      *
      * @return void
      */
-    public function testSentValidData()
+    public function testSentValidData(): void
     {
         $panels = $this->fetchTable('DebugKit.Panels');
         $request = $this->makeRequest();
@@ -122,7 +122,7 @@ class MailPreviewControllerTest extends TestCase
      *
      * @return void
      */
-    public function testSentValidDataRenderPart()
+    public function testSentValidDataRenderPart(): void
     {
         $panels = $this->fetchTable('DebugKit.Panels');
         $request = $this->makeRequest();

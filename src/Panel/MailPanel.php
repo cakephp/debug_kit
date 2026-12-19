@@ -28,8 +28,6 @@ class MailPanel extends DebugPanel
 {
     /**
      * The list of emails produced during the request
-     *
-     * @var \ArrayObject|null
      */
     protected ?ArrayObject $emailLog = null;
 
@@ -77,7 +75,7 @@ class MailPanel extends DebugPanel
     public function data(): array
     {
         return [
-            'emails' => isset($this->emailLog) ? $this->emailLog->getArrayCopy() : [],
+            'emails' => $this->emailLog?->getArrayCopy() ?? [],
         ];
     }
 

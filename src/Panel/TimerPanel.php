@@ -15,6 +15,7 @@ declare(strict_types=1);
 namespace DebugKit\Panel;
 
 use Cake\I18n\Number;
+use Closure;
 use DebugKit\DebugMemory;
 use DebugKit\DebugPanel;
 use DebugKit\DebugTimer;
@@ -31,17 +32,17 @@ class TimerPanel extends DebugPanel
      */
     public function implementedEvents(): array
     {
-        $before = function ($name) {
+        $before = function ($name): Closure {
             return function () use ($name): void {
                 DebugTimer::start($name);
             };
         };
-        $after = function ($name) {
+        $after = function ($name): Closure {
             return function () use ($name): void {
                 DebugTimer::stop($name);
             };
         };
-        $both = function ($name) use ($before, $after) {
+        $both = function ($name) use ($before, $after): array {
             return [
                 ['priority' => 0, 'callable' => $before('Event: ' . $name)],
                 ['priority' => 999, 'callable' => $after('Event: ' . $name)],

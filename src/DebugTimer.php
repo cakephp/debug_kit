@@ -25,8 +25,6 @@ class DebugTimer
 {
     /**
      * Internal timers array
-     *
-     * @var array
      */
     protected static array $_timers = [];
 
@@ -142,9 +140,7 @@ class DebugTimer
             'named' => null,
         ];
         foreach (self::$_timers as $name => $timer) {
-            if (!isset($timer['end'])) {
-                $timer['end'] = $now;
-            }
+            $timer['end'] ??= $now;
             $times[$name] = array_merge($timer, [
                 'start' => $timer['start'] - $start,
                 'end' => $timer['end'] - $start,

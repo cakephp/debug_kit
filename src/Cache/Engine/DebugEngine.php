@@ -18,6 +18,7 @@ use Cake\Cache\CacheEngine;
 use Cake\Cache\CacheRegistry;
 use Psr\Log\LoggerInterface;
 use Stringable;
+
 use function Cake\Core\namespaceSplit;
 
 /**

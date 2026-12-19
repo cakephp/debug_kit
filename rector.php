@@ -14,14 +14,10 @@ use Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector;
 use Rector\CodeQuality\Rector\Include_\AbsolutizeRequireAndIncludePathRector;
 use Rector\CodeQuality\Rector\Isset_\IssetOnPropertyObjectToPropertyExistsRector;
 use Rector\CodeQuality\Rector\Property\FixClassCaseSensitivityVarDocblockRector;
-use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
-use Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector;
 use Rector\CodingStyle\Rector\ClassMethod\MakeInheritedMethodVisibilitySameAsParentRector;
-use Rector\CodingStyle\Rector\ClassMethod\NewlineBeforeNewAssignSetRector;
 use Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector;
 use Rector\CodingStyle\Rector\FuncCall\StrictArraySearchRector;
 use Rector\CodingStyle\Rector\FuncCall\VersionCompareFuncCallToConstantRector;
-use Rector\CodingStyle\Rector\Stmt\NewlineAfterStatementRector;
 use Rector\CodingStyle\Rector\String_\UseClassKeywordForClassNameResolutionRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
@@ -43,7 +39,6 @@ use Rector\DeadCode\Rector\For_\RemoveDeadLoopRector;
 use Rector\DeadCode\Rector\If_\RemoveAlwaysTrueIfConditionRector;
 use Rector\DeadCode\Rector\If_\RemoveDeadInstanceOfRector;
 use Rector\DeadCode\Rector\If_\UnwrapFutureCompatibleIfPhpVersionRector;
-use Rector\DeadCode\Rector\MethodCall\RemoveNullArgOnNullDefaultParamRector;
 use Rector\DeadCode\Rector\Node\RemoveNonExistingVarAnnotationRector;
 use Rector\DeadCode\Rector\Property\RemoveDefaultValueFromAssignedPropertyRector;
 use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
@@ -54,16 +49,12 @@ use Rector\Php56\Rector\FuncCall\PowToExpRector;
 use Rector\Php73\Rector\FuncCall\ArrayKeyFirstLastRector;
 use Rector\Php73\Rector\FuncCall\SetCookieRector;
 use Rector\Php73\Rector\FuncCall\StringifyStrNeedlesRector;
-use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
-use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use Rector\Php74\Rector\Property\RestoreDefaultNullToNullableTypePropertyRector;
 use Rector\Php80\Rector\FuncCall\ClassOnObjectRector;
 use Rector\Php80\Rector\NotIdentical\MbStrContainsRector;
 use Rector\Php81\Rector\Property\ReadOnlyPropertyRector;
 use Rector\Set\ValueObject\SetList;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
-use Rector\TypeDeclaration\Rector\Class_\ReturnTypeFromMockObjectRector;
-use Rector\TypeDeclaration\Rector\Class_\TypedPropertyFromCreateMockAssignRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamTypeBasedOnPHPUnitDataProviderRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\BoolReturnTypeFromBooleanConstReturnsRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnNeverTypeRector;
@@ -118,13 +109,10 @@ return RectorConfig::configure()
         SimplifyIfReturnBoolRector::class,
         AbsolutizeRequireAndIncludePathRector::class,
         IssetOnPropertyObjectToPropertyExistsRector::class,
-        CatchExceptionNameMatchingTypeRector::class,
         MakeInheritedMethodVisibilitySameAsParentRector::class,
-        NewlineBeforeNewAssignSetRector::class,
         StrictArraySearchRector::class,
         VersionCompareFuncCallToConstantRector::class,
         FunctionFirstClassCallableRector::class,
-        NewlineAfterStatementRector::class,
         UseClassKeywordForClassNameResolutionRector::class,
         RemoveDoubleAssignRector::class,
         RemoveUnusedVariableAssignRector::class,
@@ -142,29 +130,21 @@ return RectorConfig::configure()
         RemoveAlwaysTrueIfConditionRector::class,
         RemoveDeadInstanceOfRector::class,
         UnwrapFutureCompatibleIfPhpVersionRector::class,
-        RemoveNullArgOnNullDefaultParamRector::class => [
-            __DIR__ . '/tests/TestCase/Database/Expression/QueryExpressionTest.php',
-        ],
         RemoveNonExistingVarAnnotationRector::class,
         RemoveUselessVarTagRector::class,
         PowToExpRector::class,
         ArrayKeyFirstLastRector::class,
         SetCookieRector::class,
         StringifyStrNeedlesRector::class,
-        SensitiveHereNowDocRector::class,
-        ClosureToArrowFunctionRector::class,
         ReadOnlyPropertyRector::class,
         AddArrowFunctionReturnTypeRector::class,
-        NewlineBetweenClassLikeStmtsRector::class,
         AddParamTypeBasedOnPHPUnitDataProviderRector::class,
         BoolReturnTypeFromBooleanConstReturnsRector::class,
         ReturnNeverTypeRector::class,
-        ReturnTypeFromMockObjectRector::class,
         ReturnTypeFromStrictFluentReturnRector::class,
         ReturnTypeFromStrictTypedCallRector::class,
         ReturnUnionTypeRector::class,
         StrictArrayParamDimFetchRector::class,
-        TypedPropertyFromCreateMockAssignRector::class,
         AddClosureNeverReturnTypeRector::class,
         ClosureReturnTypeRector::class,
         TypedPropertyFromAssignsRector::class,

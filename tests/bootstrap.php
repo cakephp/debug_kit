@@ -20,6 +20,7 @@ use Cake\Datasource\ConnectionManager;
 use Cake\Log\Log;
 use Cake\TestSuite\Fixture\SchemaLoader;
 use DebugKit\DebugKitPlugin;
+
 use function Cake\Core\env;
 
 require_once __DIR__ . '/../vendor/autoload.php';

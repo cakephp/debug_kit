@@ -18,6 +18,7 @@ use Cake\Event\Event;
 use Cake\TestSuite\TestCase;
 use DebugKit\Panel\DeprecationsPanel;
 use PHPUnit\Framework\Attributes\WithoutErrorHandler;
+
 use function Cake\Core\deprecationWarning;
 
 /**

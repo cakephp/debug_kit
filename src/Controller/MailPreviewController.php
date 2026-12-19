@@ -28,6 +28,7 @@ use DebugKit\Mailer\MailPreview;
 use DebugKit\Mailer\PreviewResult;
 use DebugKit\Mailer\SentMailResult;
 use Psr\Http\Message\ResponseInterface;
+
 use function Cake\Collection\collection;
 
 /**

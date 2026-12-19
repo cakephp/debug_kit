@@ -58,7 +58,7 @@ class DebugKitLog extends BaseLog
      */
     public function count(): int
     {
-        return array_reduce($this->logs, function (int $sum, $v): int {
+        return array_reduce($this->logs, function (int $sum, array $v): int {
             return $sum + count($v);
         }, 0);
     }

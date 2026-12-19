@@ -126,7 +126,7 @@ class DeprecationsPanel extends DebugPanel
             $data = $this->prepare();
         }
 
-        return (string)array_reduce($data, function ($carry, $item) {
+        return (string)array_reduce($data, function (int $carry, $item): int {
             if (empty($item)) {
                 return $carry;
             }

@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 /**
  * Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
  *

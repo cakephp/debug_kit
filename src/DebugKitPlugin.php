@@ -32,9 +32,6 @@ use DebugKit\Panel\DeprecationsPanel;
  */
 class DebugKitPlugin extends BasePlugin
 {
-    /**
-     * @var \DebugKit\ToolbarService|null
-     */
     protected ?ToolbarService $service = null;
 
     /**

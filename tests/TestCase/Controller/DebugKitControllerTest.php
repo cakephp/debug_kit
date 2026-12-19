@@ -37,7 +37,7 @@ class DebugKitControllerTest extends TestCase
      *
      * @return void
      */
-    public function testDebugDisabled()
+    public function testDebugDisabled(): void
     {
         Configure::write('debug', false);
 
@@ -54,7 +54,7 @@ class DebugKitControllerTest extends TestCase
      *
      * @return DebugKit\Controller\DebugKitController
      */
-    private function _buildController()
+    private function _buildController(): DebugKitController
     {
         $request = new ServerRequest(['url' => '/debug-kit/']);
 
@@ -71,7 +71,7 @@ class DebugKitControllerTest extends TestCase
      *
      * @return void
      */
-    public function testDontIgnoreAuthorization()
+    public function testDontIgnoreAuthorization(): void
     {
         $controller = $this->_buildController();
         $event = new Event('testing');
@@ -86,7 +86,7 @@ class DebugKitControllerTest extends TestCase
      *
      * @return void
      */
-    public function testIgnoreAuthorization()
+    public function testIgnoreAuthorization(): void
     {
         Configure::write('DebugKit.ignoreAuthorization', true);
 

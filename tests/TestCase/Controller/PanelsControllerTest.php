@@ -43,7 +43,7 @@ class PanelsControllerTest extends TestCase
      *
      * @return void
      */
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
         $this->configApplication(Application::class, []);
@@ -54,7 +54,7 @@ class PanelsControllerTest extends TestCase
      *
      * @return void
      */
-    public function testIndex()
+    public function testIndex(): void
     {
         $this->configRequest([
             'headers' => [
@@ -74,7 +74,7 @@ class PanelsControllerTest extends TestCase
      *
      * @return void
      */
-    public function testView()
+    public function testView(): void
     {
         $request = $this->makeRequest();
         $panel = $this->makePanel($request);
@@ -91,7 +91,7 @@ class PanelsControllerTest extends TestCase
      *
      * @return void
      */
-    public function testViewNotExists()
+    public function testViewNotExists(): void
     {
         $this->get('/debug-kit/panels/view/aaaaaaaa-ffff-ffff-ffff-aaaaaaaaaaaa');
         $this->assertResponseError();
@@ -105,7 +105,7 @@ class PanelsControllerTest extends TestCase
      *
      * @return void
      */
-    public function testViewDeprecationsPanelEmpty()
+    public function testViewDeprecationsPanelEmpty(): void
     {
         $request = $this->makeRequest();
         $panel = $this->makePanel(
@@ -125,7 +125,7 @@ class PanelsControllerTest extends TestCase
     /**
      * @return void
      */
-    public function testViewDeprecationsPanelWithEntries()
+    public function testViewDeprecationsPanelWithEntries(): void
     {
         $request = $this->makeRequest();
         $entry = ['niceFile' => 'src/Foo.php', 'line' => 1, 'message' => 'deprecated thing'];
@@ -151,7 +151,7 @@ class PanelsControllerTest extends TestCase
      *
      * @return void
      */
-    public function testViewDeprecationsPanelOtherOnly()
+    public function testViewDeprecationsPanelOtherOnly(): void
     {
         $request = $this->makeRequest();
         $entry = ['niceFile' => 'src/Bar.php', 'line' => 2, 'message' => 'only-other deprecation'];
@@ -178,7 +178,7 @@ class PanelsControllerTest extends TestCase
      *
      * @return void
      */
-    public function testViewVariablesPanelErrorIsEscaped()
+    public function testViewVariablesPanelErrorIsEscaped(): void
     {
         $request = $this->makeRequest();
         $panel = $this->makePanel(
@@ -199,7 +199,7 @@ class PanelsControllerTest extends TestCase
     /**
      * @return void
      */
-    public function testLatestHistory()
+    public function testLatestHistory(): void
     {
         $request = $this->fetchTable('DebugKit.Requests')->find('recent')->first();
         if (!$request) {

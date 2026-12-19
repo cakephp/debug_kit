@@ -185,10 +185,10 @@ class MailPreviewController extends DebugKitController
     protected function getMailPreviewClasses(): CollectionInterface
     {
         $pluginPaths = collection(CorePlugin::loaded())
-            ->reject(function ($plugin) {
+            ->reject(function ($plugin): bool {
                 return $plugin === 'DebugKit';
             })
-            ->map(function ($plugin) {
+            ->map(function ($plugin): array {
                 return [[CorePlugin::classPath($plugin) . 'Mailer/Preview/'], "$plugin."];
             });
 
@@ -224,13 +224,7 @@ class MailPreviewController extends DebugKitController
      */
     protected function findPart(AbstractResult $email, string $partType): ?string
     {
-        foreach ($email->getParts() as $part => $content) {
-            if ($part === $partType) {
-                return $content;
-            }
-        }
-
-        return null;
+        return $email->getParts()[$partType] ?? null;
     }
 
     /**
@@ -279,7 +273,6 @@ class MailPreviewController extends DebugKitController
         if (!$realClass || !is_subclass_of($realClass, MailPreview::class, true)) {
             throw new NotFoundException("Mailer preview $previewName not found");
         }
-        /** @var \DebugKit\Mailer\MailPreview $mailPreview */
         $mailPreview = new $realClass();
 
         $email = $mailPreview->find($emailName);

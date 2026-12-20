@@ -275,7 +275,6 @@ class MailPreviewController extends DebugKitController
         if (!$realClass || !is_subclass_of($realClass, MailPreview::class, true)) {
             throw new NotFoundException("Mailer preview $previewName not found");
         }
-        /** @var \DebugKit\Mailer\MailPreview $mailPreview */
         $mailPreview = new $realClass();
 
         $email = $mailPreview->find($emailName);

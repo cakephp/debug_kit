@@ -7,13 +7,13 @@ use Rector\CodeQuality\Rector\FuncCall\CompactToVariablesRector;
 use Rector\CodeQuality\Rector\If_\ArrayExplicitBoolCompareRector;
 use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\CodingStyle\Rector\Assign\SplitDoubleAssignRector;
-use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
-use Rector\CodingStyle\Rector\ClassMethod\NewlineBeforeNewAssignSetRector;
-use Rector\CodingStyle\Rector\Stmt\NewlineAfterStatementRector;
+use Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector;
+use Rector\CodingStyle\Rector\String_\UseClassKeywordForClassNameResolutionRector;
 use Rector\Config\RectorConfig;
+use Rector\DeadCode\Rector\ClassMethod\RemoveMixedDocblockOverruledByNativeTypeRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUselessUnionReturnDocblockRector;
 use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
-use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 use Rector\Php80\Rector\Class_\StringableForToStringRector;
 use Rector\Set\ValueObject\SetList;
@@ -25,7 +25,6 @@ $cacheDir = getenv('RECTOR_CACHE_DIR') ?: sys_get_temp_dir() . DIRECTORY_SEPARAT
 
 return RectorConfig::configure()
     ->withPaths([
-        __DIR__ . '/config',
         __DIR__ . '/src',
         __DIR__ . '/tests',
     ])
@@ -46,23 +45,24 @@ return RectorConfig::configure()
     ])
 
     ->withSkip([
-        __DIR__ . '/tests/test_app/templates',
-        __DIR__ . '/tests/test_app/Plugin/TestPlugin/templates',
+        __DIR__ . '/tests/test_app',
 
         ClassPropertyAssignToConstructorPromotionRector::class,
-        CatchExceptionNameMatchingTypeRector::class,
-        ClosureToArrowFunctionRector::class,
         RemoveUselessReturnTagRector::class,
         ReturnTypeFromStrictFluentReturnRector::class,
-        NewlineAfterStatementRector::class,
         StringClassNameToClassConstantRector::class,
         ReturnTypeFromStrictTypedCallRector::class,
         AddFunctionVoidReturnTypeWhereNoReturnRector::class,
         StringableForToStringRector::class,
         CompactToVariablesRector::class,
         SplitDoubleAssignRector::class,
+        SimplifyEmptyCheckOnEmptyArrayRector::class,
         ArrayExplicitBoolCompareRector::class,
         ExplicitNullableObjectInstanceRector::class,
-        NewlineBeforeNewAssignSetRector::class,
-        SimplifyEmptyCheckOnEmptyArrayRector::class,
+        RemoveUselessUnionReturnDocblockRector::class,
+        RemoveMixedDocblockOverruledByNativeTypeRector::class,
+
+        // these causes problems with the testsuite
+        UseClassKeywordForClassNameResolutionRector::class,
+        FunctionFirstClassCallableRector::class,
     ]);
